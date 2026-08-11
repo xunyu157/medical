@@ -1,0 +1,25 @@
+# ===== 大压缩包（安装用临时文件，不上传） =====
+medrax.tar.gz
+transformers-88d9609.tar.gz
+
+# ===== 运行时生成的目录（模型权重/临时文件/日志，不上传） =====
+MedRAX/model-weights/
+MedRAX/temp/
+MedRAX/logs/
+
+# ===== API 密钥（绝不能上传！） =====
+.env
+MedRAX/.env
+
+# ===== Python 缓存 =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# ===== 系统文件 =====
+.DS_Store
+Thumbs.db
+desktop.ini
