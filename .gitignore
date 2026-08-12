@@ -26,3 +26,8 @@ dist/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+MedRAX/chestagentbench/
+MedRAX/figures/
+tmp/
+*.pdf

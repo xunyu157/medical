@@ -143,7 +143,8 @@ Base your answer only on the provided images and case information."""
             model=model_name,
             messages=messages,
             max_tokens=50,
-            temperature=temperature
+            temperature=temperature,
+            extra_body={"thinking": {"type": "disabled"}}
         )
         duration = time.time() - start_time
 
