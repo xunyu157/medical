@@ -7,6 +7,9 @@ MedRAX/model-weights/
 MedRAX/temp/
 MedRAX/logs/
 
+# ===== 本地下载的安装包（太大，不上传） =====
+MedRAX/*.whl
+
 # ===== API 密钥（绝不能上传！） =====
 .env
 MedRAX/.env

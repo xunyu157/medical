@@ -16,6 +16,10 @@ warnings.filterwarnings("ignore")
 logging.set_verbosity_error()
 _ = load_dotenv()
 
+# 访问本机服务（gradio 启动检查）时不走代理，避免 502
+os.environ.setdefault("NO_PROXY", "localhost,127.0.0.1,0.0.0.0")
+os.environ.setdefault("no_proxy", "localhost,127.0.0.1,0.0.0.0")
+
 
 def initialize_agent(
     prompt_file,
@@ -119,14 +123,14 @@ if __name__ == "__main__":
     agent, tools_dict = initialize_agent(
         "medrax/docs/system_prompts.txt",
         tools_to_use=selected_tools,
-        model_dir="/model-weights",  # Change this to the path of the model weights
+        model_dir="model-weights",  # 模型权重目录（相对路径，Windows 下可写）
         temp_dir="temp",  # Change this to the path of the temporary directory
         device="cuda",  # Change this to the device you want to use
-        model="gpt-4o",  # Change this to the model you want to use, e.g. gpt-4o-mini
+        model="glm-4.6v",  # 当前使用智谱 GLM（OpenAI 兼容接口，支持图片）
         temperature=0.7,
         top_p=0.95,
         openai_kwargs=openai_kwargs
     )
     demo = create_demo(agent, tools_dict)
 
-    demo.launch(server_name="0.0.0.0", server_port=8585, share=True)
+    demo.launch(server_name="127.0.0.1", server_port=8585, share=False)
